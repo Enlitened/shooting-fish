@@ -1,0 +1,117 @@
+/* The press kit's own look, from the game: ink outlines, a storybook page and a crow's red pencil. */
+@font-face { font-family: Chango; src: url(fonts/Chango-Regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Architects Daughter"; src: url(fonts/ArchitectsDaughter-Regular.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --ink: #1a1640;
+  --body: #2b2a4a;
+  --page: #d9f1f4;
+  --water: #0e4a5c;
+  --paper: #fff4dc;
+  --sun: #ffc83d;
+  --pencil: #b3261e;
+  --link: #0b5a73;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--body);
+  background: var(--page);
+}
+
+.wrap { max-width: 66rem; margin-inline: auto; padding-inline: 1.25rem; }
+.text { max-width: 40rem; }
+section { margin-top: 4rem; }
+
+h1, h2 { font-family: Chango, sans-serif; font-weight: 400; color: var(--ink); line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 5vw, 3.1rem); margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); margin: 0 0 1rem; }
+h3 { font-size: 1.0625rem; color: var(--ink); margin: 1.75rem 0 0.25rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+/* The key art leaves open water in the top middle: the logo sits there. */
+.hero {
+  height: clamp(20rem, 42.8vw, 40rem);
+  background: #35bfe0 url(img/hero.webp) 52% 100% / cover;
+  border-bottom: 5px solid var(--ink);
+  text-align: center;
+}
+.hero img { width: clamp(9.5rem, 21vw, 19rem); height: auto; margin-top: clamp(0.5rem, 1vw, 1rem); }
+
+.intro { padding-top: 2.5rem; }
+.intro p { font-size: 1.2rem; max-width: 42rem; margin: 1rem 0 1.5rem; }
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.3rem 0.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--sun);
+  border: 3px solid var(--ink);
+  border-radius: 0.9rem 1.1rem 0.8rem 1.2rem;
+  text-decoration: none;
+}
+.button:hover { background: #ffd972; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+
+/* The storybook's page. */
+.facts { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem; align-items: start; }
+.sheet {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 1.4rem 1rem 1.6rem 1.1rem;
+  padding: 1.75rem 2rem 1.25rem;
+}
+dl { margin: 0; }
+dl div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 0.55rem 0; }
+dt { font-weight: 700; color: var(--ink); }
+dd { margin: 0; }
+.pencil {
+  font: 1.3rem/1.4 "Architects Daughter", cursive;
+  color: var(--pencil);
+  border-left: 3px solid var(--pencil);
+  margin: 0;
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  transform: rotate(-1.5deg);
+}
+/* The crow corrects the longer description, from the margin. */
+.story { display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 17rem); gap: 1rem 4rem; align-items: center; }
+video { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 1.2rem; background: var(--ink); }
+.trailer p { margin: 0.6rem 0 0; }
+
+.copyhead { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 1.75rem; }
+.copyhead h3 { margin: 0; }
+.copy { font: inherit; font-size: 0.95rem; color: var(--link); background: none; border: 0; padding: 0.35rem 0; text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
+
+.shots { background: var(--water); padding: 2.75rem 0 2.5rem; }
+.shots h2, .shots p { color: #fff; }
+.shots ul { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.75rem 1.25rem; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.shots li span { display: block; margin-top: 0.5rem; color: #d5eef2; font-size: 0.95rem; line-height: 1.4; }
+
+.art { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; margin-top: 1.5rem; }
+.art img { height: 7.5rem; width: auto; max-width: 100%; }
+.art .icon { border-radius: 22%; }
+
+footer { margin-top: 4rem; padding: 1.5rem 0 2rem; border-top: 3px solid var(--ink); }
+footer a { margin-right: 1.25rem; }
+
+@media (max-width: 52rem) {
+  .facts { grid-template-columns: 1fr; gap: 2.25rem; }
+  .trailer { max-width: 17rem; }
+  .story { grid-template-columns: minmax(0, 40rem); }
+  .pencil { max-width: 20rem; margin: 0.5rem 0 1.5rem; }
+  .shots ul { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 30rem) {
+  .sheet { padding: 1.35rem 1.25rem 1rem; }
+  dl div { grid-template-columns: 1fr; gap: 0; }
+  .art img { height: 7rem; }
+}
